@@ -935,13 +935,20 @@ public class PaymentRequest_EntryController implements Initializable, ScreenInte
                 int lnAttachmentType = 0;
                 lnAttachmentType = Integer.parseInt(lsAttachmentType);
                 cmbAttachmentType.getSelectionModel().select(lnAttachmentType);
+                boolean lbLinked = poGLControllers.PaymentRequest().isLinkedAttachment(pnAttachment);
+                if (lbLinked) {
+                    //a PO attachment shown through its link: the PO's file and type, read only here
+                    tfAttachmentNo.setText(tfAttachmentNo.getText() + " \u00B7 from PO "
+                            + poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getSourceNo());
+                    cmbAttachmentType.setDisable(true);
+                }
                 if (lbloadImage) {
                     try {
                         String filePath = (String) attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex02();
                         String filePath2 = "";
 
                         // in server
-                        if (poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getImagePath() != null && !"".equals(poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getImagePath())) {
+                        if (!lbLinked && poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getImagePath() != null && !"".equals(poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getImagePath())) {
                             filePath2 = poGLControllers.PaymentRequest().TransactionAttachmentList(pnAttachment).getModel().getImagePath() + "/" + (String) attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex02();
                         } else {
                             filePath2 = System.getProperty("sys.default.path.temp.attachments") + "/" + (String) attachment_data.get(tblAttachments.getSelectionModel().getSelectedIndex()).getIndex02();

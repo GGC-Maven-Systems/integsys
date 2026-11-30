@@ -1,0 +1,6 @@
+Nov 09, 2026 3:30:46 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count History :null
+Nov 09, 2026 3:30:46 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count History : Success on Inventory Count History
+Nov 09, 2026 3:30:46 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count History :User is not authorized to use this system.

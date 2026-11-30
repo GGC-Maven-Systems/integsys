@@ -1,0 +1,132 @@
+Nov 09, 2026 3:30:00 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:30:00 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Inventory Count Entry
+Nov 09, 2026 3:30:00 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :User is not authorized to use this system.
+Nov 09, 2026 3:30:06 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:30:06 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 3:30:06 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:30:06 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 3:30:08 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :92 item(s) successfully generated.
+Nov 09, 2026 3:30:08 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize : Load of generate List
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Inventory Count Entry
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on  Initialize Officer level
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:39:41 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 3:39:42 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:39:42 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 3:39:43 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :92 item(s) successfully generated.
+Nov 09, 2026 3:39:43 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize : Load of generate List
+Nov 09, 2026 3:40:01 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unknown column 'sIndstCdx' in 'field list'
+Nov 09, 2026 3:41:32 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unable to override same existing rule.
+Nov 09, 2026 3:41:35 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unable to override same existing rule.
+Nov 09, 2026 3:41:41 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Location is not set.
+Nov 09, 2026 3:41:46 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Location is not set.
+Nov 09, 2026 3:42:05 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unknown column 'sIndstCdx' in 'field list'
+Nov 09, 2026 3:42:18 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unknown column 'sIndstCdx' in 'field list'
+Nov 09, 2026 3:42:30 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unknown column 'sIndstCdx' in 'field list'
+Nov 09, 2026 3:44:55 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:44:55 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Inventory Count Entry
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on  Initialize Officer level
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:44:56 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 3:44:57 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :92 item(s) successfully generated.
+Nov 09, 2026 3:44:57 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize : Load of generate List
+Nov 09, 2026 3:45:05 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Unable to override same existing rule.
+Nov 09, 2026 3:45:25 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Location is not set.
+Nov 09, 2026 3:45:51 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Location is not set.
+Nov 09, 2026 3:59:38 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:59:38 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Inventory Count Entry
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on  Initialize Officer level
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 3:59:39 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :No eligible records found after applying period exclusions.
+Nov 09, 2026 4:00:34 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:34 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Inventory Count Entry
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on  Initialize Officer level
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 4:00:35 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :No eligible records found after applying period exclusions.
+Nov 09, 2026 4:00:45 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:45 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize Transaction
+Nov 09, 2026 4:00:49 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :Location is not set.
+Nov 09, 2026 4:00:54 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:54 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize New Transaction
+Nov 09, 2026 4:00:54 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :null
+Nov 09, 2026 4:00:54 PM org.guanzon.appdriver.base.LogWrapper info
+INFO: Inventory Count Entry : Success on Initialize load default Inventory Count type
+Nov 09, 2026 4:00:54 PM org.guanzon.appdriver.base.LogWrapper severe
+SEVERE: Inventory Count Entry :No eligible records found after applying period exclusions.
