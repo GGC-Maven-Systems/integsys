@@ -95,7 +95,7 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
     JFXUtil.ReloadableTableTask loadTableDetail;
     AnchorPane root = null;
     Scene scene = null;
-    ObservableList<String> comboboxlist = FXCollections.observableArrayList("OPEN", "CONFIRMED", "CANCELLED", "VOIDED", "ALL");
+    ObservableList<String> comboboxlist = FXCollections.observableArrayList("OPEN", "CONFIRMED",  "VOIDED", "ALL");
     JFXUtil.StageManager stageDialog = new JFXUtil.StageManager();
     @FXML
     private AnchorPane apMainAnchor, apBrowse, apButton, apMaster;
@@ -217,6 +217,7 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
     private void retrieveLists() {
         try {
             String lsStatus = "";
+            //"OPEN", "CONFIRMED",  "VOIDED", "ALL");
             switch(cmbStatus.getSelectionModel().getSelectedIndex()){
                 case 0:
                     lsStatus = InvAdjustmentStatus.OPEN;
@@ -225,9 +226,6 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
                     lsStatus = InvAdjustmentStatus.CONFIRMED;
                 break;
                 case 2:
-                    lsStatus = InvAdjustmentStatus.CANCELLED;
-                break;
-                case 3:
                     lsStatus = InvAdjustmentStatus.VOID;
                 break;
                 default:

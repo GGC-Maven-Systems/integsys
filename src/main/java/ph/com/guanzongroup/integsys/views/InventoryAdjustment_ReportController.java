@@ -95,7 +95,7 @@ public class InventoryAdjustment_ReportController implements Initializable, Scre
     JFXUtil.ReloadableTableTask loadTableDetail;
     AnchorPane root = null;
     Scene scene = null;
-    ObservableList<String> comboboxlist = FXCollections.observableArrayList("OPEN", "CONFIRMED", "CANCELLED", "VOIDED", "ALL");
+    ObservableList<String> comboboxlist = FXCollections.observableArrayList("OPEN", "CONFIRMED", "VOIDED", "ALL"); //"CANCELLED", 
     JFXUtil.StageManager stageDialog = new JFXUtil.StageManager();
 
     @FXML
@@ -189,6 +189,7 @@ public class InventoryAdjustment_ReportController implements Initializable, Scre
     private void retrieveLists() {
         try {
             String lsStatus = "";
+            //"OPEN", "CONFIRMED",  "VOIDED", "ALL");
             switch(cmbStatus.getSelectionModel().getSelectedIndex()){
                 case 0:
                     lsStatus = InvAdjustmentStatus.OPEN;
@@ -197,9 +198,6 @@ public class InventoryAdjustment_ReportController implements Initializable, Scre
                     lsStatus = InvAdjustmentStatus.CONFIRMED;
                 break;
                 case 2:
-                    lsStatus = InvAdjustmentStatus.CANCELLED;
-                break;
-                case 3:
                     lsStatus = InvAdjustmentStatus.VOID;
                 break;
                 default:
