@@ -100,7 +100,7 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
     @FXML
     private AnchorPane apMainAnchor, apBrowse, apButton, apMaster;
     @FXML
-    private Label lblSource, lblTotalAdjustments, lblTotalCreditQty, lblTotalDebitQty, lblOpen, lblConfirmed, lblVoided, lblCancelled;
+    private Label lblSource, lblTotalAdjustments, lblTotalCreditQty, lblTotalDebitQty, lblOpen, lblConfirmed, lblVoided; //, lblCancelled;
     @FXML
     private HBox hbButtons;
     @FXML
@@ -488,7 +488,7 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
         lblOpen.setText(String.valueOf(poController.getTransactionListTotalAdjustments(InvAdjustmentStatus.OPEN)));
         lblConfirmed.setText(String.valueOf(poController.getTransactionListTotalAdjustments(InvAdjustmentStatus.CONFIRMED)));
         lblVoided.setText(String.valueOf(poController.getTransactionListTotalAdjustments(InvAdjustmentStatus.VOID)));
-        lblCancelled.setText(String.valueOf(poController.getTransactionListTotalAdjustments(InvAdjustmentStatus.CANCELLED)));
+//        lblCancelled.setText(String.valueOf(poController.getTransactionListTotalAdjustments(InvAdjustmentStatus.CANCELLED)));
         JFXUtil.updateCaretPositions(apMaster);
     }
 
@@ -511,6 +511,6 @@ public class InventoryAdjustment_HistoryController implements Initializable, Scr
         lblOpen.setText("0");
         lblConfirmed.setText("0");
         lblVoided.setText("0");
-        lblCancelled.setText("0");
+//        lblCancelled.setText("0");
     }
 }
