@@ -57,7 +57,6 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
 import javafx.scene.control.TreeTablePosition;
-import javafx.scene.control.TreeTableRow;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.control.cell.TreeItemPropertyValueFactory;
 import javafx.scene.input.KeyCode;
@@ -787,7 +786,7 @@ public class VehiclePriceListController implements Initializable, ScreenInterfac
             } else {
                 tfVehicleType.setText(poController.Detail(pnDetail).ModelVariantInsurance().getVehicleType());
                 tfBodyType.setText(poController.Detail(pnDetail).ModelVariantInsurance().getBodyType());
-                tfTransmission.setText(poController.Detail(pnDetail).ModelVariantInsurance().getTransmission());
+                tfTransmission.setText(poController.Detail(pnDetail).ModelVariantInsurance().Transmission().getTransmissionDescription());
             }
 
             tfBrand.setText(poController.Detail(pnDetail).Brand().getDescription());
@@ -1007,7 +1006,7 @@ public class VehiclePriceListController implements Initializable, ScreenInterfac
                                                 getData(poController.Detail(lnCtr).Model().getDescription()),
                                                 getData(poController.Detail(lnCtr).ModelVariant().getDescription()),
                                                 getData(poController.Detail(lnCtr).ModelVariant().Color().getDescription()),
-                                                getData(JFXUtil.isObjectEqualTo(poController.Detail(lnCtr).getVariantId(), null, "") ? "" : poController.Detail(lnCtr).ModelVariantInsurance().getTransmission()),
+                                                getData(JFXUtil.isObjectEqualTo(poController.Detail(lnCtr).getVariantId(), null, "") ? "" : poController.Detail(pnDetail).ModelVariantInsurance().Transmission().getTransmissionDescription()),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(lnCtr).getSRPAmount(), false)),
                                                 (poController.Detail(lnCtr).getRecordStatus() ? "Active" : "Inactive"),
                                                 String.valueOf(lnCtr + 1),

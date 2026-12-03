@@ -413,9 +413,10 @@ public class VehicleAddOns_EntryDialogController implements Initializable, Scree
             JFXUtil.setDisabled(!lbisActive, tfAmount);
 
 //            tfAddOnID.setText(poController.Detail(pnDetail).getAddOnId());
+            String lsTransmission = JFXUtil.isObjectEqualTo(poController.Detail(pnDetail).getVariantId(), null, "") ? "" : poController.Detail(pnDetail).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
             tfDescription.setText(JFXUtil.concatStrings(poController.Detail(pnDetail).ModelVariant().Model().Brand().getDescription(),
                     poController.Detail(pnDetail).ModelVariant().Model().getDescription(),
-                    poController.Detail(pnDetail).ModelVariant().getDescription(),
+                    poController.Detail(pnDetail).ModelVariant().getDescription(),lsTransmission,
                     poController.Detail(pnDetail).ModelVariant().Color().getDescription()));
             tfSRP.setText(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(pnDetail).getSRPAmount().doubleValue(), false));
 //            cbActive.setSelected(poController.Detail(pnDetail).getRecordStatus());

@@ -512,6 +512,7 @@ public class VehicleFinancingPromo_EntryController implements Initializable, Scr
             tfDescription.setText(JFXUtil.concatStrings(poController.Detail(pnDetail).ModelVariant().Model().Brand().getDescription(),
                     poController.Detail(pnDetail).ModelVariant().Model().getDescription(),
                     poController.Detail(pnDetail).ModelVariant().getDescription(),
+                    JFXUtil.isObjectEqualTo(poController.Detail(pnDetail).getVariantId(), null, "") ? "" : poController.Detail(pnDetail).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription(),
                     poController.Detail(pnDetail).ModelVariant().Color().getDescription()));
             cbActive.setSelected(poController.Detail(pnDetail).getRecordStatus());
             tfReservationAmount.setText(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(pnDetail).getReservationAmount().doubleValue(), false));
@@ -793,11 +794,12 @@ public class VehicleFinancingPromo_EntryController implements Initializable, Scr
                                 if (JFXUtil.isObjectEqualTo(poController.Detail(lnCtr).ModelVariant().getDescription(), null, "")) {
                                     continue;
                                 }
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poController.Detail(lnCtr).getVariantId(), null, "") ? "" : poController.Detail(lnCtr).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
                                 details_data.add(
                                         new ModelVehicleFinancingPromo_Detail(String.valueOf(lnCtr + 1),
                                                 String.valueOf(poController.Detail(lnCtr).ModelVariant().Model().Brand().getDescription()),
                                                 String.valueOf(poController.Detail(lnCtr).ModelVariant().Model().getDescription()),
-                                                String.valueOf(poController.Detail(lnCtr).ModelVariant().getDescription()),
+                                                String.valueOf(poController.Detail(lnCtr).ModelVariant().getDescription()) + " " + lsTransmission,
                                                 String.valueOf(poController.Detail(lnCtr).ModelVariant().Color().getDescription()),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(lnCtr).getSRPAmount(), false)),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(lnCtr).getDownPaymentRate(), false)),

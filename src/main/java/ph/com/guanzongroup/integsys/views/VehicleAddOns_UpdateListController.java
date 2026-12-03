@@ -337,12 +337,13 @@ public class VehicleAddOns_UpdateListController implements Initializable, Screen
                             int lnDynamicColumnCount = 0;
                             array.clear();
                             for (lnCtr = 0; lnCtr < poController.getVehicleListCount(); lnCtr++) {
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poController.VehicleList(lnCtr).getVariantId(), null, "") ? "" : poController.VehicleList(lnCtr).VariantInsurance().Transmission().getTransmissionDescription();
                                 details_data.add(
                                         new ModelVehicleAddOns_Detail(
                                                 String.valueOf(lnCtr + 1),
                                                 getData(String.valueOf(poController.VehicleList(lnCtr).Model().Brand().getDescription())),
                                                 getData(String.valueOf(poController.VehicleList(lnCtr).Model().getDescription())),
-                                                getData(String.valueOf(poController.VehicleList(lnCtr).getDescription())),
+                                                getData(String.valueOf(poController.VehicleList(lnCtr).getDescription()) + " " + lsTransmission),
                                                 getData(String.valueOf(poController.VehicleList(lnCtr).Color().getDescription())),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.VehicleList(lnCtr).getSellingPrice(), false)),
                                                 String.valueOf(lnCtr), //fixed column (this is not visible)

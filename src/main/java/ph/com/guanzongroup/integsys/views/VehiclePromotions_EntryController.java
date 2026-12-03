@@ -61,7 +61,6 @@ import ph.com.guanzongroup.cas.sales.services.SalesControllers;
 import ph.com.guanzongroup.cas.sales.status.ValidityPeriodStatus;
 import ph.com.guanzongroup.integsys.model.ModelFreebies_Detail;
 import ph.com.guanzongroup.integsys.model.ModelInclusion_Detail;
-import ph.com.guanzongroup.integsys.model.ModelSalesInquiry_Detail;
 import ph.com.guanzongroup.integsys.model.ModelVehicleAddOn_Detail;
 import ph.com.guanzongroup.integsys.model.ModelVehicleAddOn_List;
 
@@ -756,7 +755,7 @@ public class VehiclePromotions_EntryController implements Initializable, ScreenI
             String lsVariant = "";
             if (poController.PromotionApplicabilityList(pnDetail).getVariantId() != null && !"".equals(poController.PromotionApplicabilityList(pnDetail).getVariantId())) {
                 lsVariant = JFXUtil.concatStrings(poController.PromotionApplicabilityList(pnDetail).ModelVariant().getDescription(),
-                        poController.PromotionApplicabilityList(pnDetail).ModelVariant().VariantInsurance().getTransmission(),
+                        poController.PromotionApplicabilityList(pnDetail).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription(),
                         poController.PromotionApplicabilityList(pnDetail).ModelVariant().Color().getDescription());
             }
             tfVariant.setText(lsVariant);
@@ -1105,7 +1104,7 @@ public class VehiclePromotions_EntryController implements Initializable, ScreenI
                                 lsVariant = "";
                                 if (poController.PromotionApplicabilityList(lnCtr).getVariantId() != null && !"".equals(poController.PromotionApplicabilityList(lnCtr).getVariantId())) {
                                     lsVariant = getData(JFXUtil.concatStrings(poController.PromotionApplicabilityList(lnCtr).ModelVariant().getDescription(),
-                                            poController.PromotionApplicabilityList(lnCtr).ModelVariant().VariantInsurance().getTransmission(),
+                                            poController.PromotionApplicabilityList(lnCtr).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription(),
                                             poController.PromotionApplicabilityList(lnCtr).ModelVariant().Color().getDescription()));
                                 }
 

@@ -518,9 +518,10 @@ public class VehicleAddOns_EntryController implements Initializable, ScreenInter
             JFXUtil.setDisabled(!lbisActive, tfAmount);
 
             tfAddOnID.setText(poController.Detail(pnDetail).getAddOnId());
+            String lsTransmission = JFXUtil.isObjectEqualTo(poController.Detail(pnDetail).getVariantId(), null, "") ? "" : poController.Detail(pnDetail).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
             tfDescription.setText(JFXUtil.concatStrings(poController.Detail(pnDetail).ModelVariant().Model().Brand().getDescription(),
                     poController.Detail(pnDetail).ModelVariant().Model().getDescription(),
-                    poController.Detail(pnDetail).ModelVariant().getDescription(),
+                    poController.Detail(pnDetail).ModelVariant().getDescription(),lsTransmission,
                     poController.Detail(pnDetail).ModelVariant().Color().getDescription()));
             tfSRP.setText(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(pnDetail).getSRPAmount().doubleValue(), false));
             cbActive.setSelected(poController.Detail(pnDetail).getRecordStatus());
@@ -857,12 +858,13 @@ public class VehicleAddOns_EntryController implements Initializable, ScreenInter
                                     continue;
                                 }
                                 checkedItems(lnCtr);
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poController.Detail(lnCtr).getVariantId(), null, "") ? "" : poController.Detail(lnCtr).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
                                 details_data.add(
                                         new ModelVehicleAddOns_Detail(checkedItem.get(lnCtr),
                                                 String.valueOf(lnCtr + 1),
                                                 getData(String.valueOf(poController.Detail(lnCtr).ModelVariant().Model().Brand().getDescription())),
                                                 getData(String.valueOf(poController.Detail(lnCtr).ModelVariant().Model().getDescription())),
-                                                getData(String.valueOf(poController.Detail(lnCtr).ModelVariant().getDescription())),
+                                                getData(String.valueOf(poController.Detail(lnCtr).ModelVariant().getDescription())) + " " + lsTransmission,
                                                 getData(String.valueOf(poController.Detail(lnCtr).ModelVariant().Color().getDescription())),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(lnCtr).getSRPAmount(), false)),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poController.Detail(lnCtr).getAmount(), false)),

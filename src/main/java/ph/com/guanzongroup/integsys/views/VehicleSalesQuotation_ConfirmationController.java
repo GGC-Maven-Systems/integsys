@@ -1372,10 +1372,10 @@ public class VehicleSalesQuotation_ConfirmationController implements Initializab
             tfModel.setText(poController.Detail(pnDetail).Model().getDescription());
             String lsTransmission = "";
             if (!JFXUtil.isObjectEqualTo(poController.Detail(pnDetail).ModelVariant().getDescription(), null, "")) {
-                lsTransmission = poController.Detail(pnDetail).ModelVariant().VariantInsurance().getTransmission();
+                lsTransmission = poController.Detail(pnDetail).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
             }
 
-            tfVariant.setText(JFXUtil.concatStrings(poController.Detail(pnDetail).ModelVariant().getDescription(), lsTransmission));
+            tfVariant.setText(poController.Detail(pnDetail).ModelVariant().getDescription());
             tfTransmission.setText(lsTransmission);
             tfYear.setText(String.valueOf(poController.Detail(pnDetail).ModelVariant().getYearModel()));
             tfColor.setText(poController.Detail(pnDetail).ModelVariant().Color().getDescription());

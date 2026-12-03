@@ -362,11 +362,12 @@ public class VehiclePromotionsController implements Initializable, ScreenInterfa
                                         || !poFinancing.Detail(lnCtr).getRecordStatus()) {
                                     continue;
                                 }
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poFinancing.Detail(lnCtr).getVariantId(), null, "") ? "" : poFinancing.Detail(lnCtr).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
                                 details_data.add(
                                         new ModelVehicleFinancingPromo_Detail(String.valueOf(lnCtr + 1),
                                                 String.valueOf(poFinancing.Detail(lnCtr).ModelVariant().Model().Brand().getDescription()),
                                                 String.valueOf(poFinancing.Detail(lnCtr).ModelVariant().Model().getDescription()),
-                                                String.valueOf(poFinancing.Detail(lnCtr).ModelVariant().getDescription()),
+                                                String.valueOf(poFinancing.Detail(lnCtr).ModelVariant().getDescription()) + " " + lsTransmission,
                                                 String.valueOf(poFinancing.Detail(lnCtr).ModelVariant().Color().getDescription()),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poFinancing.Detail(lnCtr).getSRPAmount(), false)),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poFinancing.Detail(lnCtr).getDownPaymentRate(), false)),
@@ -434,12 +435,13 @@ public class VehiclePromotionsController implements Initializable, ScreenInterfa
                                 if (!poInsurance.Detail(lnCtr).getRecordStatus()) {
                                     continue;
                                 }
-                                lnCount += 1;
+                                lnCount += 1; 
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poInsurance.Detail(lnCtr).getVariantId(), null, "") ? "" : poInsurance.Detail(lnCtr).ModelVariant().VariantInsurance().Transmission().getTransmissionDescription();
                                 details_datalockIn.add(
                                         new ModelVehicleFinancingPromo_Detail(String.valueOf(lnCount),
                                                 String.valueOf(poInsurance.Detail(lnCtr).ModelVariant().Model().Brand().getDescription()),
                                                 String.valueOf(poInsurance.Detail(lnCtr).ModelVariant().Model().getDescription()),
-                                                String.valueOf(poInsurance.Detail(lnCtr).ModelVariant().getDescription()),
+                                                String.valueOf(poInsurance.Detail(lnCtr).ModelVariant().getDescription()) + " " + lsTransmission,
                                                 String.valueOf(poInsurance.Detail(lnCtr).ModelVariant().Color().getDescription()),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poInsurance.Detail(lnCtr).ModelVariant().getSellingPrice(), false)),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poInsurance.getAmount(lsVariantId, 1), false)),
@@ -476,12 +478,13 @@ public class VehiclePromotionsController implements Initializable, ScreenInterfa
                             int lnDynamicColumnCount = 0;
                             arrayAddOns.clear();
                             for (lnCtr = 0; lnCtr < poAddOns.getVehicleListCount(); lnCtr++) {
+                                String lsTransmission = JFXUtil.isObjectEqualTo(poAddOns.VehicleList(lnCtr).getVariantId(), null, "") ? "" : poAddOns.VehicleList(lnCtr).VariantInsurance().Transmission().getTransmissionDescription();
                                 details_dataAddOns.add(
                                         new ModelVehicleAddOns_Detail(
                                                 String.valueOf(lnCtr + 1),
                                                 getData(String.valueOf(poAddOns.VehicleList(lnCtr).Model().Brand().getDescription())),
                                                 getData(String.valueOf(poAddOns.VehicleList(lnCtr).Model().getDescription())),
-                                                getData(String.valueOf(poAddOns.VehicleList(lnCtr).getDescription())),
+                                                getData(String.valueOf(poAddOns.VehicleList(lnCtr).getDescription())) + " " + lsTransmission,
                                                 getData(String.valueOf(poAddOns.VehicleList(lnCtr).Color().getDescription())),
                                                 String.valueOf(CustomCommonUtil.setIntegerValueToDecimalFormat(poAddOns.VehicleList(lnCtr).getSellingPrice(), false)),
                                                 String.valueOf(lnCtr), //fixed column (this is not visible)
