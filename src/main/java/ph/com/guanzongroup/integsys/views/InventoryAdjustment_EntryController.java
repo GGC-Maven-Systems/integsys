@@ -854,6 +854,7 @@ public class InventoryAdjustment_EntryController implements Initializable, Scree
                                             if (!pbKeyPressed) {
                                                 if (ShowMessageFX.YesNo(null, pxeModuleName,
                                                         "Are you sure you want to change the Category?\nPlease note that this action will delete all the details.\n\nDo you wish to proceed?") == true) {
+                                                    poController.SerialList().clear();
                                                     poController.Detail().clear();
                                                     loadTableDetail.reload();
                                                 } else {
@@ -1027,6 +1028,7 @@ public class InventoryAdjustment_EntryController implements Initializable, Scree
                                         if (ShowMessageFX.YesNo(null, pxeModuleName,
                                                 "Are you sure you want to change the Category?\nPlease note that this action will delete all the details.\n\nDo you wish to proceed?") == true) {
                                             poController.Master().setCategoryCode("");
+                                            poController.SerialList().clear();
                                             poController.Detail().clear();
                                             loadTableDetail.reload();
                                         } else {
