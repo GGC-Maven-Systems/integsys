@@ -834,22 +834,49 @@ public class InventoryAdjustment_EntryController implements Initializable, Scree
             });
     ChangeListener<Boolean> txtMaster_Focus = JFXUtil.FocusListener(TextField.class,
             (lsID, lsValue) -> {
-                switch (lsID) {
-                    case "tfBranch":
-                        break;
-                    case "tfReferenceNo":
-                        poJSON = poController.Master().setReferenceNo(lsValue);
-                        if (!JFXUtil.isJSONSuccess(poJSON)) {
-                            ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));
-                        }
-                        break;
-                    case "tfCategory":
-                        if (lsValue.isEmpty()) {
-                            poController.Master().setCategoryCode("");
-                        }
-                        break;
+                try {
+                    switch (lsID) {
+                        case "tfBranch":
+                            break;
+                        case "tfReferenceNo":
+                            poJSON = poController.Master().setReferenceNo(lsValue);
+                            if (!JFXUtil.isJSONSuccess(poJSON)) {
+                                ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));
+                            }
+                            break;
+                        case "tfCategory":
+                            if (lsValue.isEmpty()) {
+                                if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {
+                                    if (!JFXUtil.isObjectEqualTo(poController.Master().getCategoryCode(), null, "")) {
+                                        boolean lbproceed = !JFXUtil.isObjectEqualTo(poController.Detail(0).Inventory().getBarCode(), null, "");
+
+                                        if (poController.getDetailCount() >= 1 && lbproceed) {
+                                            if (!pbKeyPressed) {
+                                                if (ShowMessageFX.YesNo(null, pxeModuleName,
+                                                        "Are you sure you want to change the Category?\nPlease note that this action will delete all the details.\n\nDo you wish to proceed?") == true) {
+                                                    poController.Detail().clear();
+                                                    loadTableDetail.reload();
+                                                } else {
+                                                    loadRecordMaster();
+                                                    return;
+                                                }
+                                            } else {
+                                                loadRecordMaster();
+                                                return;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                poController.Master().setCategoryCode("");
+                            }
+                            break;
+                    }
+                    loadRecordMaster();
+                } catch (GuanzonException | SQLException ex) {
+                    Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);
+                    ShowMessageFX.Error(null, pxeModuleName, MiscUtil.getException(ex));
                 }
-                loadRecordMaster();
             });
     ChangeListener<Boolean> txtDetail_Focus = JFXUtil.FocusListener(TextField.class,
             (lsID, lsValue) -> {
@@ -993,6 +1020,21 @@ public class InventoryAdjustment_EntryController implements Initializable, Scree
                         switch (lsID) {
                             //apMaster
                             case "tfCategory":
+                                if (pnEditMode == EditMode.ADDNEW || pnEditMode == EditMode.UPDATE) {
+                                    boolean lbproceed = !JFXUtil.isObjectEqualTo(poController.Detail(0).Inventory().getBarCode(), null, "");
+                                    if (poController.getDetailCount() >= 1 && lbproceed) {
+                                        pbKeyPressed = true;
+                                        if (ShowMessageFX.YesNo(null, pxeModuleName,
+                                                "Are you sure you want to change the Category?\nPlease note that this action will delete all the details.\n\nDo you wish to proceed?") == true) {
+                                            poController.Master().setCategoryCode("");
+                                            poController.Detail().clear();
+                                            loadTableDetail.reload();
+                                        } else {
+                                            return;
+                                        }
+                                        pbKeyPressed = false;
+                                    }
+                                }
                                 poJSON = poController.SearchCategory(lsValue, false, false);
                                 if (!JFXUtil.isJSONSuccess(poJSON)) {
                                     ShowMessageFX.Warning(null, pxeModuleName, JFXUtil.getJSONMessage(poJSON));
