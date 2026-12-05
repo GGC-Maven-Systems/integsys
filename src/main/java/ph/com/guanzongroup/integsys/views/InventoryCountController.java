@@ -20,6 +20,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -209,11 +212,18 @@ public class InventoryCountController implements Initializable, ScreenInterface 
                         unloadForm appUnload = new unloadForm();
                         appUnload.unloadForm(apMainAnchor, poApp, psFormName);
                     }
-                } catch (SQLException ex) {
+
+                    // ─── Make sure Inv_Master matches the ledger BEFORE quantity on hand is read ───
+                    if (!isJSONSuccess(poAppController.recomputeInventory(), " Initialize Recompute")) {
+                        unloadForm appUnload = new unloadForm();
+                        appUnload.unloadForm(apMainAnchor, poApp, psFormName);
+
+                    }
+                } catch (SQLException | GuanzonException | ExecutionException ex) {
                     Logger.getLogger(InventoryCountController.class.getName()).log(Level.SEVERE, null, ex);
                     unloadForm appUnload = new unloadForm();
                     appUnload.unloadForm(apMainAnchor, poApp, psFormName);
-                }
+                } 
                 btnNew.fire();
 
             });
@@ -764,11 +774,15 @@ public class InventoryCountController implements Initializable, ScreenInterface 
 
             @Override
             protected void succeeded() {
-                ObservableList<Model_Inventory_Count_Detail> laDetailList = getValue();
-                tblViewDetails.setItems(laDetailList);
-
                 overlay.setVisible(false);
                 pi.setVisible(false);
+
+                ObservableList<Model_Inventory_Count_Detail> result = getValue();
+                if (result == null) {
+                    return;
+                }
+                laTransactionDetail.setAll(result);
+                tblViewDetails.setItems(laTransactionDetail);
             }
 
             @Override
@@ -832,8 +846,8 @@ public class InventoryCountController implements Initializable, ScreenInterface 
     }
 
     private void loadSelectedTransactionDetail(int fnRow) throws SQLException, GuanzonException, CloneNotSupportedException {
-        if (fnRow <= 0 ){
-        return;
+        if (fnRow <= 0) {
+            return;
         }
         int tblIndex = fnRow - 1;
 
@@ -843,7 +857,7 @@ public class InventoryCountController implements Initializable, ScreenInterface 
         tfMeasure.setText(tblColMeasure.getCellData(tblIndex));
 
         //---------------------------Stock Detail------------------------------------
-        tfSupersede.setText( poAppController.getDetail(fnRow).getStockId().isEmpty()
+        tfSupersede.setText(poAppController.getDetail(fnRow).getStockId().isEmpty()
                 ? "" : poAppController.getDetail(fnRow).Inventory().Superseded().getBarCode());
         tfModel.setText(poAppController.getDetail(fnRow).Inventory().Model().getDescription());
         tfVariant.setText(poAppController.getDetail(fnRow).Inventory().Variant().getDescription());
@@ -926,9 +940,10 @@ public class InventoryCountController implements Initializable, ScreenInterface 
 
                         @Override
                         protected ObservableList<Model_Inventory_Count_Detail> call() throws Exception {
-                            JSONObject loJSON = poAppController.setInclusion(selected.name());
+                            // setInclusion() opens an approval dialog, so it must run on the FX thread
+                            JSONObject loJSON = callOnFxThread(() -> poAppController.setInclusion(selected.name()));
                             if (!isJSONSuccess(loJSON, "Initialize override detail")) {
-                                return null; // signal failure
+                                return null;
                             }
 
                             List<Model_Inventory_Count_Detail> rawDetail = poAppController.getDetailList();
@@ -1888,6 +1903,29 @@ public class InventoryCountController implements Initializable, ScreenInterface 
         } catch (IOException ex) {
             Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, ex);
             ShowMessageFX.Error(null, psFormName, MiscUtil.getException(ex));
+        }
+    }
+
+    private static <T> T callOnFxThread(Callable<T> action) throws Exception {
+        // Already on the FX thread: run directly, since waiting here would deadlock
+        if (Platform.isFxApplicationThread()) {
+            return action.call();
+        }
+
+        FutureTask<T> task = new FutureTask<>(action);
+        Platform.runLater(task);
+
+        try {
+            return task.get(); // background thread waits until the dialog closes
+        } catch (ExecutionException ex) {
+            Throwable cause = ex.getCause();
+            if (cause instanceof Exception) {
+                throw (Exception) cause;
+            }
+            if (cause instanceof Error) {
+                throw (Error) cause;
+            }
+            throw ex;
         }
     }
 }
