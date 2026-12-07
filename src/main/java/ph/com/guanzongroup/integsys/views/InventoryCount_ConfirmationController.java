@@ -258,9 +258,13 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
             switch (btnID) {
                 case "btnSearch":
                     if (lastFocusedControl == null) {
-                        ShowMessageFX.Information(null, psFormName,
-                                "Search unavailable. Please ensure a searchable field is selected or focused before proceeding..");
-                        return;
+                        tfRequestedBy.requestFocus();
+                        if (!isJSONSuccess(poAppController.searchRequestBy(tfRequestedBy.getText(), false),
+                                "Initialize Search Requested By! ")) {
+                            return;
+                        }
+                        tfRequestedBy.setText(poAppController.getMaster().ClientRequestBy().getCompanyName());
+                        break;
                     }
 
                     switch (lastFocusedControl.getId()) {
@@ -287,11 +291,12 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
 
                 case "btnBrowse":
                     if (lastFocusedControl == null) {
-                        ShowMessageFX.Information(null, psFormName,
-                                "Search unavailable. Please ensure a searchable field is selected or focused before proceeding..");
-                        return;
+                        tfSearchInvCountType.requestFocus();
+                        if (!isJSONSuccess(poAppController.searchTransactionOpen(tfSearchInvCountType.getText(), true, false),
+                                "Initialize Search Inventory Count ! ")) {
+                            return;
+                        }
                     }
-
                     switch (lastFocusedControl.getId()) {
                         case "tfSearchInvCountType":
 
@@ -701,7 +706,7 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
                             loTextField.requestFocus();
 
                         }
-                        if (lnActualQty <= 0.00) {
+                        if (lnActualQty < 0.00) {
                             return;
                         }
                         switch (poAppController.getMaster().getCounterNo()) {
@@ -1356,7 +1361,6 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
                                         ? item.getActualCounter03() : 0.0;
                                 break;
                         }
-
                         double lnVariance = lnActualCount - lnQtyOnHand;
 
                         if (Math.abs(lnVariance) < 0.0000001) {

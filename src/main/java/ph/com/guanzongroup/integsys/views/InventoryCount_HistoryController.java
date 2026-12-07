@@ -258,9 +258,11 @@ public class InventoryCount_HistoryController implements Initializable, ScreenIn
             switch (btnID) {
                 case "btnBrowse":
                     if (lastFocusedControl == null) {
-                        ShowMessageFX.Information(null, psFormName,
-                                "Search unavailable. Please ensure a searchable field is selected or focused before proceeding..");
-                        return;
+                        tfSearchInvCountType.requestFocus();
+                        if (!isJSONSuccess(poAppController.searchTransactionOpen(tfSearchInvCountType.getText(), true, false),
+                                "Initialize Search Inventory Count ! ")) {
+                            return;
+                        }
                     }
 
                     switch (lastFocusedControl.getId()) {
