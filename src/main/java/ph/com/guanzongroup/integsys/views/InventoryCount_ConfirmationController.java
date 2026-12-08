@@ -133,7 +133,7 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
 
     @FXML
     private TableColumn<Model_Inventory_Count_Detail, String> tblColNo, tblColBarcode, tblColDescription,
-            tblColBrand, tblColMeasure, tblColQOH, tblColCount1, tblColCount2, tblColCount3, tblColVariance;
+            tblColBrand, tblColMeasure, tblColColor, tblColQOH, tblColCount1, tblColCount2, tblColCount3, tblColVariance;
 
     @FXML
     private Label lblSource, lblStatus;
@@ -1460,6 +1460,15 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
             tblColMeasure.setCellValueFactory((loModel) -> {
                 try {
                     return new SimpleStringProperty(loModel.getValue().Inventory().Measure().getDescription());
+                } catch (SQLException | GuanzonException e) {
+                    poLogWrapper.severe(psFormName, e.getMessage());
+                    return new SimpleStringProperty("");
+                }
+            });
+
+            tblColColor.setCellValueFactory((loModel) -> {
+                try {
+                    return new SimpleStringProperty(loModel.getValue().Inventory().Color().getDescription());
                 } catch (SQLException | GuanzonException e) {
                     poLogWrapper.severe(psFormName, e.getMessage());
                     return new SimpleStringProperty("");
