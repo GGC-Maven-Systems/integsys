@@ -286,7 +286,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
             switch (btnID) {
                 case "btnSearch":
                     if (lastFocusedControl == null) {
-                        if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),
+                        if (!isJSONSuccess(poAppController.searchTransactionHistory(tfSearchTransNo.getText(), true, true),
                                 "Initialize Browse Transaction")) {
                             return;
                         }
@@ -304,7 +304,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
                                     return;
                                 }
                             }
-                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchSourceno.getText(), true, true),
+                            if (!isJSONSuccess(poAppController.searchTransactionHistory(tfSearchSourceno.getText(), true, true),
                                     "Initialize Search Source No! ")) {
                                 return;
                             }
@@ -319,7 +319,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
                                     return;
                                 }
                             }
-                            if (!isJSONSuccess(poAppController.searchTransaction(tfSearchTransNo.getText(), true, true),
+                            if (!isJSONSuccess(poAppController.searchTransactionHistory(tfSearchTransNo.getText(), true, true),
                                     "Initialize Search Transaction! ")) {
                                 return;
                             }
@@ -330,7 +330,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
                             break;
                         default:
                             //Search record
-                            if (!isJSONSuccess(poAppController.searchTransaction("", true, true),
+                            if (!isJSONSuccess(poAppController.searchTransactionHistory("", true, true),
                                     "Initialize Browse Transaction")) {
                                 return;
                             }
@@ -463,7 +463,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
                                         return;
                                     }
                                 }
-                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, true, true),
+                                if (!isJSONSuccess(poAppController.searchTransactionHistory(lsValue, true, true),
                                         "Initialize Search Source No! ")) {
                                     return;
                                 }
@@ -478,7 +478,7 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
                                         return;
                                     }
                                 }
-                                if (!isJSONSuccess(poAppController.searchTransaction(lsValue, true, true),
+                                if (!isJSONSuccess(poAppController.searchTransactionHistory(lsValue, true, true),
                                         "Initialize Search Transaction! ")) {
                                     return;
                                 }
@@ -652,13 +652,14 @@ public class InventoryStockIssuanceNeoController_History implements Initializabl
             if (newVal != null) {
                 if (newVal.intValue() != 1) {
                     poAppController.getMaster().setDeliveryType(String.valueOf(newVal.intValue()));
-                } else {
-                    poAppController.getMaster().setDeliveryType("0");
-                    cbDelType.getSelectionModel().select(0);
-                    ShowMessageFX.Information(
-                            null,
-                            psFormName, "Unable to Select delivery please Use Cluster Issuance.");
-                }
+                } 
+//                else {
+//                    poAppController.getMaster().setDeliveryType("0");
+//                    cbDelType.getSelectionModel().select(0);
+//                    ShowMessageFX.Information(
+//                            null,
+//                            psFormName, "Unable to Select delivery please Use Cluster Issuance.");
+//                }
             }
         });
         tblVwJournalDetails.setOnMouseClicked(event -> {

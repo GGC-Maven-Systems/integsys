@@ -133,7 +133,7 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
 
     @FXML
     private TableColumn<Model_Inventory_Count_Detail, String> tblColNo, tblColBarcode, tblColDescription,
-            tblColBrand, tblColMeasure, tblColQOH, tblColCount1, tblColCount2, tblColCount3, tblColVariance;
+            tblColBrand, tblColMeasure, tblColColor, tblColQOH, tblColCount1, tblColCount2, tblColCount3, tblColVariance;
 
     @FXML
     private Label lblSource, lblStatus;
@@ -258,9 +258,13 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
             switch (btnID) {
                 case "btnSearch":
                     if (lastFocusedControl == null) {
-                        ShowMessageFX.Information(null, psFormName,
-                                "Search unavailable. Please ensure a searchable field is selected or focused before proceeding..");
-                        return;
+                        tfRequestedBy.requestFocus();
+                        if (!isJSONSuccess(poAppController.searchRequestBy(tfRequestedBy.getText(), false),
+                                "Initialize Search Requested By! ")) {
+                            return;
+                        }
+                        tfRequestedBy.setText(poAppController.getMaster().ClientRequestBy().getCompanyName());
+                        break;
                     }
 
                     switch (lastFocusedControl.getId()) {
@@ -287,11 +291,12 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
 
                 case "btnBrowse":
                     if (lastFocusedControl == null) {
-                        ShowMessageFX.Information(null, psFormName,
-                                "Search unavailable. Please ensure a searchable field is selected or focused before proceeding..");
-                        return;
+                        tfSearchInvCountType.requestFocus();
+                        if (!isJSONSuccess(poAppController.searchTransactionOpen(tfSearchInvCountType.getText(), true, false),
+                                "Initialize Search Inventory Count ! ")) {
+                            return;
+                        }
                     }
-
                     switch (lastFocusedControl.getId()) {
                         case "tfSearchInvCountType":
 
@@ -701,7 +706,7 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
                             loTextField.requestFocus();
 
                         }
-                        if (lnActualQty <= 0.00) {
+                        if (lnActualQty < 0.00) {
                             return;
                         }
                         switch (poAppController.getMaster().getCounterNo()) {
@@ -1356,7 +1361,6 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
                                         ? item.getActualCounter03() : 0.0;
                                 break;
                         }
-
                         double lnVariance = lnActualCount - lnQtyOnHand;
 
                         if (Math.abs(lnVariance) < 0.0000001) {
@@ -1456,6 +1460,15 @@ public class InventoryCount_ConfirmationController implements Initializable, Scr
             tblColMeasure.setCellValueFactory((loModel) -> {
                 try {
                     return new SimpleStringProperty(loModel.getValue().Inventory().Measure().getDescription());
+                } catch (SQLException | GuanzonException e) {
+                    poLogWrapper.severe(psFormName, e.getMessage());
+                    return new SimpleStringProperty("");
+                }
+            });
+
+            tblColColor.setCellValueFactory((loModel) -> {
+                try {
+                    return new SimpleStringProperty(loModel.getValue().Inventory().Color().getDescription());
                 } catch (SQLException | GuanzonException e) {
                     poLogWrapper.severe(psFormName, e.getMessage());
                     return new SimpleStringProperty("");

@@ -652,13 +652,14 @@ public class InventoryStockIssuanceNeoController_HistoryLP_Food implements Initi
             if (newVal != null) {
                 if (newVal.intValue() != 1) {
                     poAppController.getMaster().setDeliveryType(String.valueOf(newVal.intValue()));
-                } else {
-                    poAppController.getMaster().setDeliveryType("0");
-                    cbDelType.getSelectionModel().select(0);
-                    ShowMessageFX.Information(
-                            null,
-                            psFormName, "Unable to Select delivery please Use Cluster Issuance.");
-                }
+                } 
+//                else {
+//                    poAppController.getMaster().setDeliveryType("0");
+//                    cbDelType.getSelectionModel().select(0);
+//                    ShowMessageFX.Information(
+//                            null,
+//                            psFormName, "Unable to Select delivery please Use Cluster Issuance.");
+//                }
             }
         });
         tblVwJournalDetails.setOnMouseClicked(event -> {

@@ -293,7 +293,7 @@
                                                                            </font>
                                                                         </Label>
                                                                     <TextField fx:id="tfTransNo" disable="true" editable="false" maxHeight="25.0" prefWidth="139.0" style="-fx-font-weight: bold;" styleClass="DisabledTextField" GridPane.columnIndex="2" />
-                                                                        <DatePicker fx:id="dpTransactionDate" editable="false" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                                                        <DatePicker fx:id="dpTransactionDate" disable="true" editable="false" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                                                                     <TextField fx:id="tfRequestedBy" maxHeight="25.0" promptText="Press F3: Search" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="5" />
                                                                         <TextField fx:id="tfCountNo" alignment="CENTER_RIGHT" disable="true" promptText="0" styleClass="DisabledTextField" GridPane.columnIndex="7" GridPane.rowIndex="3" />
                                                 <TextArea fx:id="taRemarks" maxHeight="40.0" prefHeight="27.0" GridPane.columnIndex="2" GridPane.columnSpan="6" GridPane.rowIndex="8">
@@ -550,7 +550,7 @@
                                                       </VBox>
                                                    </children>
                                                       </AnchorPane>
-                                          <AnchorPane maxHeight="745.0" maxWidth="1.7976931348623157E308">
+                                          <AnchorPane maxHeight="772.0" maxWidth="1.7976931348623157E308">
                                               <children>
                                                       <AnchorPane fx:id="apTransaction" maxHeight="1.7976931348623157E308" style="-fx-border-color: FF8201;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                                          <children>
@@ -575,14 +575,15 @@
                                                                         <Insets left="5.0" right="5.0" top="5.0" />
                                                                     </GridPane.margin>
                                                                 </AnchorPane>
-                                                                <TableView fx:id="tblViewDetails" minWidth="975.0" onMouseClicked="#ontblDetailClicked" GridPane.rowIndex="1">
+                                                                <TableView fx:id="tblViewDetails" minWidth="1000.0" onMouseClicked="#ontblDetailClicked" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
                                                                     <columns>
-                                                                        <TableColumn fx:id="tblColNo" editable="false" maxWidth="30.0" minWidth="30.0" prefWidth="-1.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="No." />
+                                                                        <TableColumn fx:id="tblColNo" editable="false" maxWidth="65.0" minWidth="65.0" prefWidth="-1.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="No." />
                                                                         <TableColumn fx:id="tblColBarcode" editable="false" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Barcode" />
-                                                                        <TableColumn fx:id="tblColDescription" editable="false" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="120.0" sortable="false" style="-fx-font-size: 12;" text="Description" />
+                                                                        <TableColumn fx:id="tblColDescription" editable="false" maxWidth="1.7976931348623157E308" minWidth="-1.0" prefWidth="200.0" sortable="false" style="-fx-font-size: 12;" text="Description" />
                                                                         <TableColumn fx:id="tblColBrand" editable="false" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Brand" />
                                                                         <TableColumn fx:id="tblColMeasure" editable="false" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Measure" />
-                                                                        <TableColumn fx:id="tblColQOH" editable="false" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Qty-On-Hand" />
+                                                                        <TableColumn fx:id="tblColColor" editable="false" maxWidth="120.0" minWidth="120.0" prefWidth="120.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Color" />
+                                                                        <TableColumn fx:id="tblColQOH" editable="false" maxWidth="85.0" minWidth="85.0" prefWidth="85.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Qty-On-Hand" />
                                                                         <TableColumn fx:id="tblColCount1" editable="false" maxWidth="80.0" minWidth="80.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Count 1" />
                                                                         <TableColumn fx:id="tblColCount2" editable="false" maxWidth="80.0" minWidth="80.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Count 2" />
                                                                         <TableColumn fx:id="tblColCount3" editable="false" maxWidth="80.0" minWidth="80.0" resizable="false" sortable="false" style="-fx-font-size: 12;" text="Count 3" />
